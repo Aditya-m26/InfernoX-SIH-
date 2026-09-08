@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Fire Intelligence System — Live GIS Dashboard</title>
+  <meta name="description" content="AI-Based Real-Time Detection & Classification of Industrial Fires and Persistent Thermal Sources Using NASA FIRMS, OpenStreetMap & Satellite Earth Observation" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="header-logo">🔥</div>
+        <div>
+          <div class="header-title">Industrial Fire Intelligence System</div>
+          <div class="header-subtitle">AI-Based Detection &amp; Classification of Industrial Fires &amp; Persistent Thermal Sources</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div class="header-region-badge" id="regionBadge">
+          <span class="region-dot"></span>
+          <span>Region: <strong id="regionLabel">Maharashtra, India</strong></span>
+        </div>
+        <div class="header-badge" id="connectionStatus">
+          <span class="dot" id="connectionDot"></span>
+          <span id="connectionLabel">API Live</span>
+        </div>
+        <button class="sync-feed-btn" id="btnSyncFeed" title="Sync latest FIRMS live detections">
+          <span class="sync-icon">🔄</span> Sync Feed
+        </button>
+        <div class="header-badge-prod">
+          <span class="pulse-ring"></span>
+          ACTIVE MONITORING
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== STATS ROW ===== -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon detections">🛰</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statDetections">—</div>
+          <div class="stat-label">Thermal Detections (Active Window)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon events">⏱</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statEvents">—</div>
+          <div class="stat-label">Fire Events (Active Window)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon facilities">🏭</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statFacilities">8,328</div>
+          <div class="stat-label">OSM Facilities (MH POC)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon predictions">🤖</div>
+        <div class="stat-info">
+          <div class="stat-value" id="statPredictions">—</div>
+          <div class="stat-label">AI Predictions (Active Window)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+      <!-- Loading overlay -->
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">Connecting to Live NASA FIRMS Feed…</div>
+        <div class="loading-sub" id="loadingSub">Initializing Maharashtra Administrative GIS boundary</div>
+      </div>
+
+      <!-- Notification / Error banner -->
+      <div class="error-banner" id="errorBanner">
+        <span id="errorIcon">⚠</span>
+        <span id="errorMessage">Failed to connect to API</span>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar" id="filterBar">
+
+        <!-- Time Range Selector -->
+        <div class="time-range-container">
+          <div class="time-range-group" id="timeRangeGroup">
+            <button class="time-range-btn active" data-range="24h" id="btnRange24h">
+              <span class="live-dot"></span> LIVE · 24 HOURS
+            </button>
+            <button class="time-range-btn" data-range="7d" id="btnRange7d">LAST 7 DAYS</button>
+            <button class="time-range-btn" data-range="31d" id="btnRange31d">LAST 31 DAYS</button>
+          </div>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-group">
+          <span class="filter-label">Source</span>
+          <select class="filter-select" id="filterClassification">
+            <option value="all">All Classifications</option>
+            <option value="industrial_fire">Industrial Fire</option>
+            <option value="wildfire">Wildfire</option>
+            <option value="persistent_thermal_source">Persistent Thermal</option>
+            <option value="agricultural_burning">Agricultural Burning</option>
+          </select>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-group">
+          <span class="filter-label">Confidence</span>
+          <select class="filter-select" id="filterConfidence">
+            <option value="0">Any</option>
+            <option value="30">≥ 30</option>
+            <option value="50">≥ 50</option>
+            <option value="70">≥ 70</option>
+            <option value="80">≥ 80</option>
+            <option value="90">≥ 90</option>
+          </select>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-group">
+          <span class="filter-label">Day/Night</span>
+          <select class="filter-select" id="filterDayNight">
+            <option value="all">All</option>
+            <option value="D">Day</option>
+            <option value="N">Night</option>
+          </select>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-group">
+          <span class="filter-label">From</span>
+          <input type="date" class="filter-input" id="filterDateStart" />
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">To</span>
+          <input type="date" class="filter-input" id="filterDateEnd" />
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <button class="filter-reset-btn" id="filterResetBtn">Reset</button>
+
+        <span class="filter-count" id="filterCount"></span>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend" id="legend">
+        <div class="legend-title">Predicted Source</div>
+        <div class="legend-item" data-class="industrial_fire">
+          <span class="legend-dot industrial"></span> Probable Industrial Fire
+        </div>
+        <div class="legend-item" data-class="wildfire">
+          <span class="legend-dot wildfire"></span> Potential Wildfire
+        </div>
+        <div class="legend-item" data-class="persistent_thermal_source">
+          <span class="legend-dot persistent"></span> Persistent Thermal Source
+        </div>
+        <div class="legend-item" data-class="agricultural_burning">
+          <span class="legend-dot agricultural"></span> Agricultural Burning
+        </div>
+        <div class="legend-item" data-class="unknown">
+          <span class="legend-dot unknown"></span> Unclassified
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div id="map"></div>
+
+      <!-- Detail Panel -->
+      <div class="detail-panel" id="detailPanel">
+        <div class="panel-header">
+          <span class="panel-header-title" id="panelTitle">Detection Detail</span>
+          <button class="panel-close-btn" id="panelCloseBtn" aria-label="Close panel">✕</button>
+        </div>
+        <div class="panel-body" id="panelBody">
+          <!-- Content populated by JS -->
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+
+  </div><!-- /app -->
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

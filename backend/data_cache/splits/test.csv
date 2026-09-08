@@ -1,0 +1,21 @@
+fire_id,label,confidence,label_source,match_distance_m,latitude,longitude,brightness,frp,firms_confidence,day_night,acquired_at,distance_to_facility_m,nearest_facility_type,land_cover,event_id,group_key
+1,wildfire,low,heuristic_tree_cover_isolation,1818104.0,27.95755,96.95478,334.77,5.26,60,D,2026-09-05 06:37:00,1818104.0,mining,tree_cover,2,2
+2,wildfire,low,heuristic_tree_cover_isolation,1818467.8,27.95821,96.95849,328.12,5.26,60,D,2026-09-05 06:37:00,1818467.8,mining,tree_cover,2,2
+16,wildfire,low,heuristic_tree_cover_isolation,968205.9,6.35751,80.79565,331.18,2.77,60,D,2026-09-05 08:13:00,968205.9,power_plant,tree_cover,10,10
+29,wildfire,low,heuristic_tree_cover_isolation,935438.4,6.75339,81.36208,345.28,9.95,60,D,2026-09-05 08:13:00,935438.4,works,tree_cover,20,20
+32,wildfire,low,heuristic_tree_cover_isolation,936795.7,6.76475,81.50785,340.81,6.0,60,D,2026-09-05 08:13:00,936795.7,works,tree_cover,23,23
+67,wildfire,low,heuristic_tree_cover_isolation,830165.5,7.62707,80.83712,334.79,1.63,30,D,2026-09-05 08:13:00,830165.5,power_plant,tree_cover,47,47
+136,wildfire,low,heuristic_tree_cover_isolation,783425.3,7.99265,80.41412,333.28,5.65,60,D,2026-09-05 08:13:00,783425.3,power_plant,tree_cover,95,95
+193,wildfire,low,heuristic_tree_cover_isolation,738927.0,8.43594,80.67204,349.64,11.39,60,D,2026-09-05 08:13:00,738927.0,power_plant,tree_cover,137,137
+224,wildfire,low,heuristic_tree_cover_isolation,729727.9,8.53777,80.77148,334.33,3.59,60,D,2026-09-05 08:13:00,729727.9,power_plant,tree_cover,160,160
+258,wildfire,low,heuristic_tree_cover_isolation,722656.6,8.65415,81.06326,332.61,2.47,60,D,2026-09-05 08:13:00,722656.6,works,tree_cover,180,180
+266,wildfire,low,heuristic_tree_cover_isolation,706002.1,8.69047,80.353,335.52,14.63,60,D,2026-09-05 08:13:00,706002.1,power_plant,tree_cover,185,185
+267,wildfire,low,heuristic_tree_cover_isolation,705991.5,8.69101,80.35657,347.26,14.63,60,D,2026-09-05 08:13:00,705991.5,power_plant,tree_cover,185,185
+273,wildfire,low,heuristic_tree_cover_isolation,704184.0,8.69899,80.28534,330.9,2.41,30,D,2026-09-05 08:13:00,704184.0,power_plant,tree_cover,188,188
+291,wildfire,low,heuristic_tree_cover_isolation,696244.8,8.81148,80.57696,336.95,6.13,60,D,2026-09-05 08:13:00,696244.8,power_plant,tree_cover,199,199
+297,wildfire,low,heuristic_tree_cover_isolation,691158.7,8.83842,80.44763,336.37,4.07,60,D,2026-09-05 08:13:00,691158.7,power_plant,tree_cover,203,203
+298,wildfire,low,heuristic_tree_cover_isolation,695174.4,8.85021,80.74253,342.85,7.86,60,D,2026-09-05 08:13:00,695174.4,power_plant,tree_cover,204,204
+299,wildfire,low,heuristic_tree_cover_isolation,687978.3,8.85206,80.33175,342.91,13.35,60,D,2026-09-05 08:13:00,687978.3,power_plant,tree_cover,205,205
+300,wildfire,low,heuristic_tree_cover_isolation,694794.3,8.85361,80.74201,341.82,14.2,60,D,2026-09-05 08:13:00,694794.3,power_plant,tree_cover,204,204
+313,wildfire,low,heuristic_tree_cover_isolation,678664.3,8.94314,80.37978,346.45,5.81,60,D,2026-09-05 08:13:00,678664.3,power_plant,tree_cover,214,214
+354,wildfire,low,heuristic_tree_cover_isolation,356524.8,11.85545,78.73141,330.2,2.96,60,D,2026-09-05 08:16:00,356524.8,mining,tree_cover,249,249
